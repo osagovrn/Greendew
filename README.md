@@ -1,6 +1,7 @@
 # Greendew — сайт-портфолио
 
-Публичная версия: **https://osagovrn.github.io/Greendew/**  
+Публичная версия: **https://yvwvy.ru/Greendew/**  
+(дополнительно GitHub Pages отдаёт её же по адресу https://osagovrn.github.io/Greendew/).  
 Основной домен проекта: **https://greendew.ru/** (DNS переключается отдельно — см. ниже).
 
 Статический сайт-портфолио Евгения: веб-разработка, дизайн и SEO в Воронеже.
