@@ -18,7 +18,7 @@
   var phaseState = { phase: root.dataset.phase || 'day' };
   var autoTimer = null;
   var autoPreloadTimer = null;
-  var AUTO_INTERVAL = 20000;
+  var AUTO_INTERVAL = 10000;
 
   function nextPhase(phase) {
     var i = PHASES.indexOf(phase);
@@ -97,7 +97,7 @@
     if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
     if (autoPreloadTimer) { clearTimeout(autoPreloadTimer); autoPreloadTimer = null; }
     var next = nextPhase(phaseState.phase);
-    autoPreloadTimer = setTimeout(function () { ensurePhaseImage(next); }, 12000);
+    autoPreloadTimer = setTimeout(function () { ensurePhaseImage(next); }, 6000);
     autoTimer = setTimeout(function () {
       var target = nextPhase(phaseState.phase);
       ensurePhaseImage(target);
@@ -1176,7 +1176,9 @@
     function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return memory[k] || null; } }
     function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { memory[k] = v; } }
 
-    var wantSound = storeGet(KEY_ON) !== '0';
+    // Звук включается сразу при каждом открытии страницы, даже если в прошлый раз
+    // его выключали кнопкой: «выключить» действует до перезагрузки/перехода.
+    var wantSound = true;
     var playing = false;
     var gestureBound = false;
     var mutedAttempt = false; // автозапуск: muted → play() → unmute
@@ -1313,33 +1315,23 @@
     dock.addEventListener('pointerenter', warm);
     dock.addEventListener('focusin', warm);
 
-    // Автозапуск при загрузке на 5 %: после window.load стартуем muted (это
-    // Chrome/Edge разрешают без жеста), затем возвращаем громкость. До load
-    // не пытаемся играть: ранний отказ Chrome блокирует следующие попытки.
-    // Звук (MP3 ~3 МБ) начинаем качать только после load, чтобы не конкурировать
-    // с hero-фоном и шрифтами; качество и громкость не меняются.
-    // Если unmute не прошёл — старт по первому клику/касанию/клавише.
+    // Автозапуск сразу при открытии: не ждём window.load. Стартуем muted
+    // (Chrome/Edge разрешают такой запуск без жеста), затем сразу возвращаем звук.
+    // Попытки идут на старте, по canplay/loadeddata, focus/pageshow и visibility;
+    // если браузер всё же требует жест — остаётся фолбэк на первый клик/касание.
     if (wantSound) {
-      var armAutoplay = function () {
-        window.setTimeout(function () {
-          if (wantSound && !playing && !mutedAttempt) { autoplayTries = 0; autoplay(); }
-        }, 160);
-      };
-      if (document.readyState === 'complete') armAutoplay();
-      else window.addEventListener('load', armAutoplay, { once: true });
-      audio.addEventListener('canplay', function () {
-        if (document.readyState === 'complete' && !playing && !mutedAttempt) autoplay();
-      });
-      window.addEventListener('pageshow', function () {
-        if (document.readyState === 'complete' && wantSound && !playing && !mutedAttempt) { autoplayTries = 0; autoplay(); }
-      });
-      window.setTimeout(function () {
-        if (document.readyState === 'complete' && !playing && !mutedAttempt) autoplay();
-      }, 1400);
-      window.addEventListener('focus', function () {
-        if (document.readyState === 'complete' && wantSound && !playing && !mutedAttempt) { autoplayTries = 0; autoplay(); }
-      });
+      audio.preload = 'auto';
+      try { audio.load(); } catch (e) {}
       bindGesture();
+      var kickAutoplay = function () {
+        if (wantSound && !playing && !mutedAttempt) { autoplayTries = 0; autoplay(); }
+      };
+      kickAutoplay();
+      window.setTimeout(kickAutoplay, 80);
+      audio.addEventListener('canplay', kickAutoplay);
+      audio.addEventListener('loadeddata', kickAutoplay);
+      window.addEventListener('pageshow', kickAutoplay);
+      window.addEventListener('focus', kickAutoplay);
     }
 
     // Вежливо замолкаем на скрытой вкладке и возвращаемся, если играли.
@@ -1354,7 +1346,7 @@
           resumeOnShow = false;
           autoplayTries = 0;
           autoplay();
-        } else if (!playing && !mutedAttempt && document.readyState === 'complete') {
+        } else if (!playing && !mutedAttempt) {
           autoplayTries = 0;
           autoplay();
         }
