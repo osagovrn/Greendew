@@ -1143,7 +1143,12 @@
     // для него, чем для <audio>, разобранного вместе с HTML (проверено в Chrome/Edge).
     var freshAudio = new Audio();
     freshAudio.id = 'sound-audio';
-    freshAudio.src = audio.getAttribute('src');
+    var opusSrc = audio.getAttribute('data-opus');
+    if (opusSrc && freshAudio.canPlayType && freshAudio.canPlayType('audio/webm; codecs=opus')) {
+      freshAudio.src = opusSrc; // Opus 64k: 1,78 МБ вместо 3,03 МБ MP3 (-40%)
+    } else {
+      freshAudio.src = audio.getAttribute('src');
+    }
     freshAudio.loop = true;
     freshAudio.preload = 'none';
     freshAudio.muted = true;
@@ -1183,6 +1188,13 @@
     var gestureBound = false;
     var mutedAttempt = false; // автозапуск: muted → play() → unmute
     var autoplayTries = 0;
+    var audioLoadStarted = false;
+    function ensureAudioLoading() {
+      audio.preload = 'auto';
+      if (audioLoadStarted) return;
+      audioLoadStarted = true;
+      try { audio.load(); } catch (e) {}
+    }
 
     audio.loop = true;
     audio.volume = VOLUME;
@@ -1230,7 +1242,7 @@
       mutedAttempt = true;
       audio.volume = VOLUME;
       audio.muted = true;
-      if (audio.readyState < 2) { audio.preload = 'auto'; try { audio.load(); } catch (e) {} }
+      ensureAudioLoading();
       var p;
       try { p = audio.play(); } catch (e) { mutedAttempt = false; audio.muted = false; return; }
       if (!p || !p.then) return;
@@ -1274,7 +1286,7 @@
       }
       if (!wantSound || (playing && !audio.paused)) { stopGesture(); return; }
       storeSet(KEY_ON, '1');
-      if (audio.readyState < 2) { audio.preload = 'auto'; try { audio.load(); } catch (err) {} }
+      ensureAudioLoading();
       play();
       if (playing) stopGesture();
       else if (!wantSound) stopGesture();
@@ -1304,13 +1316,13 @@
       } else {
         wantSound = true;
         storeSet(KEY_ON, '1');
-        if (audio.readyState < 2) { audio.preload = 'auto'; try { audio.load(); } catch (err) {} }
+        ensureAudioLoading();
         play();
       }
     });
 
     function warm() {
-      if (audio.preload === 'none') { audio.preload = 'auto'; try { audio.load(); } catch (e) {} }
+      if (audio.preload === 'none') ensureAudioLoading();
     }
     dock.addEventListener('pointerenter', warm);
     dock.addEventListener('focusin', warm);
@@ -1320,8 +1332,7 @@
     // Попытки идут на старте, по canplay/loadeddata, focus/pageshow и visibility;
     // если браузер всё же требует жест — остаётся фолбэк на первый клик/касание.
     if (wantSound) {
-      audio.preload = 'auto';
-      try { audio.load(); } catch (e) {}
+      ensureAudioLoading();
       bindGesture();
       var kickAutoplay = function () {
         if (wantSound && !playing && !mutedAttempt) { autoplayTries = 0; autoplay(); }
