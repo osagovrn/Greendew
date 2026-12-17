@@ -1316,10 +1316,10 @@
     // Автозапуск при загрузке на 5 %: после window.load стартуем muted (это
     // Chrome/Edge разрешают без жеста), затем возвращаем громкость. До load
     // не пытаемся играть: ранний отказ Chrome блокирует следующие попытки.
+    // Звук (MP3 ~3 МБ) начинаем качать только после load, чтобы не конкурировать
+    // с hero-фоном и шрифтами; качество и громкость не меняются.
     // Если unmute не прошёл — старт по первому клику/касанию/клавише.
     if (wantSound) {
-      audio.preload = 'auto';
-      try { audio.load(); } catch (e) {}
       var armAutoplay = function () {
         window.setTimeout(function () {
           if (wantSound && !playing && !mutedAttempt) { autoplayTries = 0; autoplay(); }
