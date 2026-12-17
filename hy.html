@@ -53,6 +53,16 @@
           preload.imageSrcset = 'assets/bg-' + phase + '-960.avif 960w, assets/bg-' + phase + '-1344.avif 1344w';
           preload.imageSizes = '100vw';
           document.head.appendChild(preload);
+          // Ранний старт звука: начинаем качать Opus сразу после CSS (низкий
+          // приоритет, FCP не страдает), а app.js переиспользует этот Audio.
+          var earlyAudio = new Audio();
+          earlyAudio.preload = 'auto';
+          earlyAudio.fetchPriority = 'low';
+          earlyAudio.src = (earlyAudio.canPlayType && earlyAudio.canPlayType('audio/webm; codecs=opus'))
+            ? 'assets/audio/harp-halo-chant-10pct.webm'
+            : 'assets/audio/harp-halo-chant-10pct.mp3';
+          earlyAudio.load();
+          window.__gdAudio = earlyAudio;
         }
       } catch (e) {}
       window.setTimeout(function () {
@@ -887,6 +897,6 @@ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
 <p class="legal-doc__meta">Редакция от 17.12.2026.</p>
 </div>
 </section>
-<script defer="" src="app.js?v=20261217z2"></script>
+<script defer="" src="app.js?v=20261217z3"></script>
 </body>
 </html>

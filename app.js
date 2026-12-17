@@ -1141,16 +1141,18 @@
     if (!audio || !dock || !toggle) return;
     // Свежий динамический элемент: Chrome надёжнее разрешает muted-автозапуск
     // для него, чем для <audio>, разобранного вместе с HTML (проверено в Chrome/Edge).
-    var freshAudio = new Audio();
+    var freshAudio = window.__gdAudio || new Audio();
     freshAudio.id = 'sound-audio';
-    var opusSrc = audio.getAttribute('data-opus');
-    if (opusSrc && freshAudio.canPlayType && freshAudio.canPlayType('audio/webm; codecs=opus')) {
-      freshAudio.src = opusSrc; // Opus 64k: 1,78 МБ вместо 3,03 МБ MP3 (-40%)
-    } else {
-      freshAudio.src = audio.getAttribute('src');
+    if (!freshAudio.getAttribute('src')) {
+      var opusSrc = audio.getAttribute('data-opus');
+      if (opusSrc && freshAudio.canPlayType && freshAudio.canPlayType('audio/webm; codecs=opus')) {
+        freshAudio.src = opusSrc; // Opus 64k: 1,78 МБ вместо 3,03 МБ MP3 (-40%)
+      } else {
+        freshAudio.src = audio.getAttribute('src');
+      }
     }
     freshAudio.loop = true;
-    freshAudio.preload = 'none';
+    freshAudio.preload = window.__gdAudio ? 'auto' : 'none';
     freshAudio.muted = true;
     freshAudio.setAttribute('playsinline', '');
     freshAudio.setAttribute('aria-hidden', 'true');
@@ -1188,7 +1190,7 @@
     var gestureBound = false;
     var mutedAttempt = false; // автозапуск: muted → play() → unmute
     var autoplayTries = 0;
-    var audioLoadStarted = false;
+    var audioLoadStarted = !!window.__gdAudio;
     function ensureAudioLoading() {
       audio.preload = 'auto';
       if (audioLoadStarted) return;
