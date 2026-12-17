@@ -1,0 +1,31 @@
+{
+  "name": "Greendew — сайты, которые вдохновляют",
+  "short_name": "Greendew",
+  "description": "Премиальные сайты для бизнеса и экспертов: структура, дизайн, вёрстка, SEO и запуск. Воронеж и вся Россия.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070605",
+  "theme_color": "#080706",
+  "icons": [
+    {
+      "src": "assets/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
