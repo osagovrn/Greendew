@@ -550,9 +550,9 @@
   }
 
   /* ---------------- Яндекс.Метрика (после согласия) ----------------
-     Укажите ID счётчика в METRIKA_ID. Пока он пустой, счётчик не грузится,
-     cookie-уведомление не показывается и сторонних запросов нет. */
-  var METRIKA_ID = '';
+     Счётчик 115172569 (Яндекс.Метрика, 17.12.2026). Загружается только после
+     согласия в cookie-уведомлении; до согласия сторонних запросов нет. */
+  var METRIKA_ID = '115172569';
   var ANALYTICS_CONSENT_KEY = 'greendew.analytics.v1';
   function analyticsConsent() {
     try { return localStorage.getItem(ANALYTICS_CONSENT_KEY); } catch (e) { return null; }
@@ -572,7 +572,7 @@
     script.async = true;
     script.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + encodeURIComponent(id);
     document.head.appendChild(script);
-    window.ym(id, 'init', { ssr: true, webvisor: false, clickmap: true, referrer: document.referrer, url: window.location.href, accurateTrackBounce: true, trackLinks: true });
+    window.ym(id, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer', referrer: document.referrer, url: window.location.href, accurateTrackBounce: true, trackLinks: true });
   }
   function showCookieBar() {
     if (document.querySelector('.cookie-bar')) return;
