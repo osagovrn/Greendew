@@ -3110,7 +3110,7 @@ html[dir="rtl"] .work__domain { direction: ltr; unicode-bidi: isolate; }
 @media (max-width: 767px) {
   .btn--gold,
   .btn--outline {
-    color: var(--ivory);
+    color: #f2d49a; /* золотой текст, как у кнопки «Обсудить проект» в hero */
     background: rgba(0, 0, 0, 0.40);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
