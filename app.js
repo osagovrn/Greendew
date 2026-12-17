@@ -1171,7 +1171,7 @@
     var code = (root.lang || 'ru').split('-')[0].toLowerCase();
     var t = I18N[code] || I18N.ru;
     var KEY_ON = 'greendew.sound.enabled.v1';
-    var VOLUME = 1; // 3 % громкости (−30,5 дБ) зашито в мастер-файл: так работает и на iPhone, где volume игнорируется
+    var VOLUME = 1; // 10 % громкости (−20 дБ) зашито в мастер-файл: так работает и на iPhone, где volume игнорируется
     var memory = {};
     function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return memory[k] || null; } }
     function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { memory[k] = v; } }
@@ -1185,7 +1185,7 @@
     audio.loop = true;
     audio.volume = VOLUME;
     audio.muted = true; // стартуем приглушённо: Chrome/Edge разрешают такой автозапуск
-    // Громкость зафиксирована: 3 % уже в мастер-файле; если браузер/расширение меняет volume — возвращаем 1.
+    // Громкость зафиксирована: 10 % уже в мастер-файле; если браузер/расширение меняет volume — возвращаем 1.
     audio.addEventListener('volumechange', function () {
       if (Math.abs(audio.volume - VOLUME) > 0.0001) audio.volume = VOLUME;
     });
@@ -1220,7 +1220,7 @@
       });
     }
     // Chrome/Edge разрешают старт приглушённого звука без жеста. Запускаем muted,
-    // затем сразу возвращаем громкость 5 % — это даёт слышимый автозапуск.
+    // затем сразу возвращаем громкость 10 % — это даёт слышимый автозапуск.
     // Если unmute/play заблокированы — остаётся фолбэк на первый клик/касание.
     function autoplay() {
       if (!wantSound || playing || mutedAttempt || autoplayTries > 10) return;
