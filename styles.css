@@ -3110,7 +3110,7 @@ html[dir="rtl"] .work__domain { direction: ltr; unicode-bidi: isolate; }
 @media (max-width: 767px) {
   .btn--gold,
   .btn--outline {
-    color: #f2d49a; /* золотой текст, как у кнопки «Обсудить проект» в hero */
+    color: var(--ivory);
     background: rgba(0, 0, 0, 0.40);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -3184,8 +3184,8 @@ html[dir="rtl"] .work__domain { direction: ltr; unicode-bidi: isolate; }
     text-shadow: 0 1px 3px rgba(0, 0, 0, 1), 0 0 8px rgba(0, 0, 0, 0.95), 0 0 18px rgba(0, 0, 0, 0.7);
   }
   .hero .portal__icon { background: transparent; border-color: rgba(240, 213, 165, 0.78); color: var(--gold-bright); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)); }
-  .hero .portal__title { color: var(--mob-fg); font-weight: 600; }
-  .hero .portal__sub { color: var(--mob-fg); opacity: 0.78; font-weight: 500; text-shadow: 0 1px 2px rgba(0, 0, 0, 1), 0 0 8px rgba(0, 0, 0, 0.95); }
+  .hero .portal__title { color: var(--ivory); font-weight: 600; }
+  .hero .portal__sub { color: rgba(246, 239, 226, 0.96); font-weight: 500; text-shadow: 0 1px 2px rgba(0, 0, 0, 1), 0 0 8px rgba(0, 0, 0, 0.95); }
   .hero .portal__arrow { color: var(--gold-bright); opacity: 0.92; }
   .hero .portal:hover { border-color: var(--gold-bright); }
 }
