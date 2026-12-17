@@ -49,7 +49,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Скрипт стоит до CSS: preload hero-фона ставится сразу, не дожидаясь загрузки styles.css. -->
+  <link rel="stylesheet" href="styles.css?v=20261217v">
+  <noscript><style>.js .reveal{opacity:1!important;transform:none!important}.menu-btn{display:none!important}</style></noscript>
+
   <script>
     (function () {
       var root = document.documentElement;
@@ -78,9 +80,6 @@
       }, 4500);
     })();
   </script>
-
-  <link rel="stylesheet" href="styles.css?v=20261217v">
-  <noscript><style>.js .reveal{opacity:1!important;transform:none!important}.menu-btn{display:none!important}</style></noscript>
 
   <script type="application/ld+json">
   {
@@ -298,7 +297,7 @@
         <div class="scene__art">
           <picture class="scene__picture">
             <source type="image/avif" srcset="assets/bg-day-960.avif 960w, assets/bg-day-1344.avif 1344w" sizes="100vw">
-            <img class="scene__img scene__img--day is-ready" src="assets/bg-day-1344.webp" srcset="assets/bg-day-960.webp 960w, assets/bg-day-1344.webp 1344w" sizes="100vw" width="1344" height="756" alt="" loading="eager" fetchpriority="high" decoding="async">
+            <img class="scene__img scene__img--day is-ready" src="assets/bg-day-1344.webp" srcset="assets/bg-day-960.webp 960w, assets/bg-day-1344.webp 1344w" sizes="100vw" width="1344" height="756" alt="" loading="lazy" fetchpriority="low" decoding="async">
           </picture>
         </div>
         <div class="scene__scrim"></div>
