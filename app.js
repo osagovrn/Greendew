@@ -583,11 +583,29 @@
     bar.innerHTML = '<p>Аналитика сайта — Яндекс.Метрика. Подключим её только с вашего согласия. Подробнее — в <a href="#privacy">политике конфиденциальности</a>.</p>' +
       '<div class="cookie-bar__actions"><button type="button" data-cookie="no">Только необходимые</button><button type="button" data-cookie="yes">Принять</button></div>';
     document.body.appendChild(bar);
+    /* Cookie-баннер не должен перекрывать fixed-кнопку звука (#sound-dock):
+       пока он показан, поднимаем звук на высоту баннера + 12px. */
+    var cookieBarRO = null;
+    function syncSoundOffset() {
+      document.body.classList.add('has-cookie-bar');
+      document.documentElement.style.setProperty('--cookie-bar-space', (bar.offsetHeight + 12) + 'px');
+    }
+    syncSoundOffset();
+    requestAnimationFrame(syncSoundOffset);
+    if (typeof ResizeObserver !== 'undefined') {
+      cookieBarRO = new ResizeObserver(syncSoundOffset);
+      cookieBarRO.observe(bar);
+    }
+    window.addEventListener('resize', syncSoundOffset);
     bar.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('[data-cookie]') : null;
       if (!btn) return;
       var value = btn.getAttribute('data-cookie');
       setAnalyticsConsent(value);
+      window.removeEventListener('resize', syncSoundOffset);
+      if (cookieBarRO) cookieBarRO.disconnect();
+      document.body.classList.remove('has-cookie-bar');
+      document.documentElement.style.removeProperty('--cookie-bar-space');
       bar.remove();
       if (value === 'yes') loadMetrika(METRIKA_ID);
     });

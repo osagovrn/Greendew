@@ -3317,3 +3317,14 @@ html[dir="rtl"] .work__domain { direction: ltr; unicode-bidi: isolate; }
   .work, .service, .process__note, .contact__panel { break-inside: avoid; border-color: #ccc; background: #fff; color: #111; }
   .work__desc, .service p, .step p, .lead, .about__copy > p { color: #333; }
 }
+
+
+/* QA 29.12.2026: cookie-баннер не перекрывает fixed-кнопку звука */
+body.has-cookie-bar .sound-dock {
+  bottom: calc(clamp(16px, 4vh, 36px) + var(--cookie-bar-space, 0px));
+}
+@media (hover: none), (pointer: coarse) {
+  body.has-cookie-bar .sound-dock {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--cookie-bar-space, 0px));
+  }
+}
